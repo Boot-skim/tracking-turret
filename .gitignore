@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+
+# Demo footage is withheld until bystanders are censored.
+media/*.mp4
+media/*.mov
+media/*.m4v
+media/demo/

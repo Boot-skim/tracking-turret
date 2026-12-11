@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PCA9685 Servo Board — Where to Plug What</title>
+<style>
+  body { background:#0b0d16; color:#eef1f7; font-family:"Segoe UI",system-ui,sans-serif;
+         display:flex; flex-direction:column; align-items:center; padding:24px; }
+  h1 { font-size:1.3em; letter-spacing:1px; color:#8fa6e8; }
+  p.max { max-width:820px; color:#96a0b5; line-height:1.5; }
+  .good { color:#7fd88f; } .bad { color:#ff6b81; } .warn { color:#ffd166; }
+  svg { background:#111624; border-radius:12px; }
+  .lbl { font-size:13px; fill:#c9d2e8; }
+  .big { font-size:15px; font-weight:700; }
+  .red { fill:#ff6b81; font-weight:700; }
+  .grn { fill:#7fd88f; font-weight:700; }
+  .yel { fill:#ffd166; }
+  table { border-collapse:collapse; margin-top:14px; }
+  td,th { border:1px solid #2a3350; padding:6px 14px; font-size:14px; }
+  th { color:#8fa6e8; }
+</style>
+</head>
+<body>
+<h1>PCA9685 Servo Board — plug map (your board, wire-side at RIGHT)</h1>
+<p class="max">Your board has <b class="yel">16 numbered servo channels</b> along one long edge
+(3 pins each: <span class="lbl">PWM · V+ · GND</span>) and <b class="bad">two 4-pin control blocks</b>
+at the wire end. Servos must live on the <b>numbered row</b> — the 4-pin blocks are for the UNO wires.
+Your board doesn't print the numbers, so we'll let the <b>channel finder</b> tell us: it pulses each
+channel for 1.2 s in order (channel 0 first = a distinct <b class="grn">long 2.5 s slot</b>), repeating forever.
+<b>Watch the continuous servo. When it spins, note which slot number it was.</b></p>
+
+<svg width="960" height="430" viewBox="0 0 960 430">
+  <!-- board body -->
+  <rect x="30" y="120" width="900" height="240" rx="14" fill="#3b2f6e" stroke="#6c5bb8" stroke-width="3"/>
+  <text x="50" y="150" class="lbl">PCA9685 board (purple)</text>
+
+  <!-- power terminal end -->
+  <rect x="42" y="230" width="90" height="60" rx="6" fill="#1e7a4f" stroke="#7fd88f" stroke-width="2"/>
+  <text x="52" y="255" class="grn">GREEN</text>
+  <text x="52" y="272" class="grn">TERMINAL</text>
+  <text x="42" y="315" class="lbl">charger red → +</text>
+  <text x="42" y="332" class="lbl">charger black → −</text>
+  <!-- LED + cap -->
+  <circle cx="160" cy="240" r="8" fill="#ff3860"/>
+  <text x="145" y="225" class="lbl">power LED</text>
+  <circle cx="200" cy="250" r="14" fill="#222" stroke="#555"/>
+  <text x="182" y="290" class="lbl">big capacitor</text>
+  <text x="120" y="180" class="big grn">⬅ CHANNEL 0 END (most likely)</text>
+
+  <!-- chip -->
+  <rect x="380" y="210" width="120" height="60" rx="4" fill="#161616" stroke="#444"/>
+  <text x="400" y="245" class="lbl">PCA9685 chip</text>
+
+  <!-- servo channel row -->
+  <text x="430" y="205" class="big yel">16 servo channels — PLUG SERVOS SOMEWHERE IN HERE</text>
+  <!-- 16 channels -->
+  <g>
+    <!-- generated: 16 triplets -->
+    <g fill="#1a2030" stroke="#8892b0">
+      <rect x="430" y="220" width="26" height="40"/><rect x="459" y="220" width="26" height="40"/>
+      <rect x="488" y="220" width="26" height="40"/><rect x="517" y="220" width="26" height="40"/>
+      <rect x="546" y="220" width="26" height="40"/><rect x="575" y="220" width="26" height="40"/>
+      <rect x="604" y="220" width="26" height="40"/><rect x="633" y="220" width="26" height="40"/>
+      <rect x="662" y="220" width="26" height="40"/><rect x="691" y="220" width="26" height="40"/>
+      <rect x="720" y="220" width="26" height="40"/><rect x="749" y="220" width="26" height="40"/>
+      <rect x="778" y="220" width="26" height="40"/><rect x="807" y="220" width="26" height="40"/>
+      <rect x="836" y="220" width="26" height="40"/><rect x="865" y="220" width="26" height="40"/>
+    </g>
+    <g class="lbl" text-anchor="middle">
+      <text x="443" y="245">0</text><text x="472" y="245">1</text><text x="501" y="245">2</text>
+      <text x="530" y="245">3</text><text x="559" y="245">4</text><text x="588" y="245">5</text>
+      <text x="617" y="245">6</text><text x="646" y="245">7</text><text x="675" y="245">8</text>
+      <text x="704" y="245">9</text><text x="733" y="245">10</text><text x="762" y="245">11</text>
+      <text x="791" y="245">12</text><text x="820" y="245">13</text><text x="849" y="245">14</text>
+      <text x="878" y="245">15</text>
+    </g>
+    <!-- pin dividers -->
+    <g stroke="#556" stroke-width="1">
+      <line x1="439" y1="220" x2="439" y2="260"/><line x1="447" y1="220" x2="447" y2="260"/>
+      <line x1="468" y1="220" x2="468" y2="260"/><line x1="476" y1="220" x2="476" y2="260"/>
+      <line x1="497" y1="220" x2="497" y2="260"/><line x1="505" y1="220" x2="505" y2="260"/>
+      <line x1="526" y1="220" x2="526" y2="260"/><line x1="534" y1="220" x2="534" y2="260"/>
+      <line x1="555" y1="220" x2="555" y2="260"/><line x1="563" y1="220" x2="563" y2="260"/>
+      <line x1="584" y1="220" x2="584" y2="260"/><line x1="592" y1="220" x2="592" y2="260"/>
+      <line x1="613" y1="220" x2="613" y2="260"/><line x1="621" y1="220" x2="621" y2="260"/>
+      <line x1="642" y1="220" x2="642" y2="260"/><line x1="650" y1="220" x2="650" y2="260"/>
+      <line x1="671" y1="220" x2="671" y2="260"/><line x1="679" y1="220" x2="679" y2="260"/>
+      <line x1="700" y1="220" x2="700" y2="260"/><line x1="708" y1="220" x2="708" y2="260"/>
+      <line x1="729" y1="220" x2="729" y2="260"/><line x1="737" y1="220" x2="737" y2="260"/>
+      <line x1="758" y1="220" x2="758" y2="260"/><line x1="766" y1="220" x2="766" y2="260"/>
+      <line x1="787" y1="220" x2="787" y2="260"/><line x1="795" y1="220" x2="795" y2="260"/>
+      <line x1="816" y1="220" x2="816" y2="260"/><line x1="824" y1="220" x2="824" y2="260"/>
+      <line x1="845" y1="220" x2="845" y2="260"/><line x1="853" y1="220" x2="853" y2="260"/>
+      <line x1="874" y1="220" x2="874" y2="260"/><line x1="882" y1="220" x2="882" y2="260"/>
+    </g>
+    <!-- pan and tilt arrows -->
+    <path d="M 455 330 L 455 265" stroke="#7fd88f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+    <text x="392" y="350" class="grn">PAN (continuous) — try channel 0 or 1</text>
+    <path d="M 500 330 L 490 265" stroke="#ffd166" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+    <text x="470" y="352" class="yel">TILT (positional) — try channel 1 or 2</text>
+  </g>
+
+  <!-- control blocks -->
+  <rect x="780" y="120" width="70" height="34" rx="4" fill="#5c1a1a" stroke="#ff6b81" stroke-width="2"/>
+  <rect x="780" y="300" width="70" height="34" rx="4" fill="#5c1a1a" stroke="#ff6b81" stroke-width="2"/>
+  <text x="600" y="132" class="big red">⬅ YOUR PLUGS ARE AT THIS END — WRONG PLACE</text>
+  <text x="600" y="392" class="red">4-pin control blocks: servos DON'T go here</text>
+  <text x="600" y="410" class="lbl">(one feeds the UNO: GND·VCC·SDA·SCL — leave it; the other is OE/V+ — empty)</text>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c9d2e8"/>
+    </marker>
+  </defs>
+</svg>
+
+<table>
+  <tr><th>Finder slot</th><th>Channel</th><th>What you saw</th></tr>
+  <tr><td>LONG slot (2.5 s)</td><td>channel 0</td><td>?</td></tr>
+  <tr><td>1st short slot after</td><td>channel 1</td><td>?</td></tr>
+  <tr><td>2nd short slot</td><td>channel 2</td><td>?</td></tr>
+  <tr><td>…</td><td>…</td><td>keep counting…</td></tr>
+</table>
+<p class="max">Report back like: <span class="good">“pan spun during the 3rd slot, tilt twitched during the 2nd”</span> —
+I'll write the channels into the firmware and we calibrate the stop.</p>
+</body>
+</html>
